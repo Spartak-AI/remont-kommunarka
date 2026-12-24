@@ -59,6 +59,8 @@
     inp.setAttribute("aria-label", q.title);
     function show() {
       answers[q.id] = +inp.value;
+      var row = $("[data-row=" + q.id + "]", quiz);
+      if (row) { row.textContent = value(q); row.parentNode.className = "is-on"; }
       out.textContent = inp.value + (+inp.value === q.max ? "+ " : " ") + q.unit;
       inp.style.setProperty("--p", (inp.value - q.min) / (q.max - q.min) * 100 + "%");
     }
@@ -119,19 +121,29 @@
     return f;
   }
 
+  /* справа лист сметы: строки заполняются по ходу ответов */
+  function value(q) { return answers[q.id] == null ? "" : answers[q.id] + (q.unit ? " " + q.unit : ""); }
   function aside() {
-    var a = el("aside", "gift"), g = Q[Q.length - 1];
-    var picked = step >= Q.length && answers.gift;
-    if (picked) a.classList.add("gift--one");
-    a.appendChild(el("p", "gift__h", picked ? "Ваш подарок" : "В конце выберете подарок"));
-    var l = el("ul");
-    g.options.forEach(function (o) {
-      if (picked && o.text !== picked) return;
-      var li = el("li", answers.gift === o.text ? "is-on" : ""), i = el("img");
-      i.src = o.img; i.alt = "";
-      li.appendChild(i); li.appendChild(el("span", null, o.text)); l.appendChild(li);
+    var a = el("aside", "side"), s = el("div", "calcsheet"), man = el("img", "side__man"), l = el("ul");
+    man.src = "img/l-smetchik.webp"; man.alt = "";
+    s.appendChild(el("p", "calcsheet__h", "Ваш расчёт"));
+    s.appendChild(el("p", "calcsheet__s", "заполняется по вашим ответам"));
+    Q.forEach(function (q) {
+      if (q.type === "gift") return;
+      var li = el("li", value(q) ? "is-on" : ""), b = el("b", null, value(q));
+      b.dataset.row = q.id;
+      li.appendChild(el("span", null, q.short)); li.appendChild(b); l.appendChild(li);
     });
-    a.appendChild(l);
+    s.appendChild(l);
+    var g = el("div", "calcsheet__g"), box = el("div");
+    g.appendChild(el("p", null, answers.gift ? "Подарок: " + answers.gift : "И подарок на выбор"));
+    Q[Q.length - 1].options.forEach(function (o) {
+      if (answers.gift && answers.gift !== o.text) return;
+      var i = el("img"); i.src = o.img; i.alt = o.text; box.appendChild(i);
+    });
+    g.appendChild(box); s.appendChild(g);
+    var badge = el("p", "badge"); badge.appendChild(el("small", null, "Расчёт подготовит")); badge.appendChild(document.createTextNode("Специалист по сметам"));
+    a.appendChild(man); a.appendChild(s); a.appendChild(badge);
     return a;
   }
 
@@ -162,6 +174,7 @@
       for (var k = 0; k < Q.length; k++) line.appendChild(el("i", k <= step ? "on" : ""));
       bar.appendChild(line); main.appendChild(bar);
 
+      var num = el("span", "quiz__n", ["I", "II", "III", "IV", "V", "VI"][step]); num.setAttribute("aria-hidden", "true"); main.appendChild(num);
       title = el("h3", null, last ? "Куда прислать расчёт?" : Q[step].title);
       main.appendChild(title);
       if (last) main.appendChild(form());
@@ -172,7 +185,7 @@
       if (!last && answers[Q[step].id] != null) nav.appendChild(button("btn", "Дальше", function () { go(step + 1); }));
       if (nav.children.length) main.appendChild(nav);
     }
-    var solo = !!sent || step === Q.length - 1;
+    var solo = !!sent;
     quiz.appendChild(main);
     if (!solo) quiz.appendChild(aside());
     quiz.classList.toggle("quiz--solo", solo);

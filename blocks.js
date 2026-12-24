@@ -10,9 +10,58 @@
     inp.addEventListener("input", move); move();
   });
 
-  /* примеры интерьеров: стрелки, счётчик, круг без конца (после последнего снова первый) */
+  /* квартиры: карточка с миниатюрами и окно с подробностями */
+  var reelBox = document.querySelector(".reel"), flat = document.getElementById("flat"), W = S.works, cur = 0, shot = 0;
+  function pic(p, small) { return "img/" + p[0] + (small ? "-s" : "") + ".jpg"; }
+  function thumbs(w, on) {
+    return w.photos.map(function (p, k) { return '<button type="button" data-shot="' + k + '" aria-label="' + p[1] + '"' + (k === on ? ' aria-current="true"' : "") + '><img src="' + pic(p, true) + '" alt="" loading="lazy"></button>'; }).join("");
+  }
+  reelBox.innerHTML = W.map(function (w, k) {
+    var p = w.photos[0];
+    return '<figure data-flat="' + k + '"><div class="flat__p"><button type="button" class="flat__b" data-more aria-label="Подробнее: ' + w.name + '"><img src="' + pic(p) + '" alt="' + p[1] + ', пример" style="object-position:' + p[2] + '% 50%" loading="lazy"><span class="tag">Пример</span></button><div class="flat__t">' + thumbs(w, 0) + '</div></div>' +
+      '<figcaption><b>' + w.name + '</b><span>' + w.area + '</span><small>' + w.price + " за работы, " + w.term + '</small><button type="button" data-more>Смотреть подробнее</button></figcaption></figure>';
+  }).join("");
+  document.querySelector(".count span").textContent = W.length;
+  function current(box, k) { all("[data-shot]", box).forEach(function (b) { if (+b.dataset.shot === k) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); }); }
+  function show(k) {
+    var w = W[cur], p = w.photos[shot = (k + w.photos.length) % w.photos.length], i = flat.querySelector(".flat__big img");
+    i.src = pic(p); i.alt = p[1] + ", пример"; flat.querySelector(".flat__big .tag").textContent = p[1] + ", пример";
+    current(flat, shot);
+  }
+  reelBox.addEventListener("click", function (e) {
+    var f = e.target.closest("[data-flat]"), t = e.target.closest("[data-shot]");
+    if (!f) return;
+    var w = W[+f.dataset.flat];
+    if (t) {
+      var k = +t.dataset.shot, i = f.querySelector(".flat__b img");
+      i.src = pic(w.photos[k]); i.alt = w.photos[k][1] + ", пример"; i.style.objectPosition = w.photos[k][2] + "% 50%"; f.dataset.at = k; current(f, k);
+    } else if (e.target.closest("[data-more]")) {
+      cur = +f.dataset.flat;
+      flat.querySelector("h2").textContent = w.name; flat.querySelector(".flat__t").innerHTML = thumbs(w, 0);
+      ["area", "kind", "term", "price", "was", "done"].forEach(function (x) { flat.querySelector("[data-w=" + x + "]").textContent = w[x]; });
+      show(+f.dataset.at || 0); flat.showModal(); flat.scrollTop = 0;
+    }
+  });
+  flat.addEventListener("click", function (e) {
+    var t = e.target.closest("[data-shot]"), d = e.target.closest("[data-turn]");
+    if (t) show(+t.dataset.shot); else if (d) show(shot + +d.dataset.turn);
+    else if (e.target === flat || e.target.closest(".modal__x, [data-quiz]")) flat.close();
+  });
+  flat.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") show(shot + 1); if (e.key === "ArrowLeft") show(shot - 1); });
+
+  /* телефоны с отчётами: стрелки меняют передний */
+  var ph = all(".phone"), front = 0;
+  all("[data-phone-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      front = (front + +b.dataset.phoneGo + ph.length) % ph.length;
+      ph.forEach(function (x, k) { var n = (k - front + ph.length) % ph.length; x.classList.toggle("phone--b1", n === 1); x.classList.toggle("phone--b2", n === 2); });
+    });
+  });
+
+  /* лента квартир: стрелки, счётчик, круг без конца (после последнего снова первый) */
   var reel = document.querySelector(".reel"), num = document.querySelector(".count b"), N = reel.children.length;
-  Array.prototype.slice.call(reel.children).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute("aria-hidden", "true"); reel.appendChild(c); });
+  var own = Array.prototype.slice.call(reel.children);
+  for (var copy = Math.ceil(8 / N) - 1; copy > 0; copy--) own.forEach(function (f) { var c = f.cloneNode(true); c.setAttribute("aria-hidden", "true"); all("button", c).forEach(function (b) { b.tabIndex = -1; }); reel.appendChild(c); });
   function step() { return reel.children[1].offsetLeft - reel.children[0].offsetLeft; }
   function at() { return Math.round(reel.scrollLeft / step()); }
   reel.addEventListener("scroll", function () { num.textContent = at() % N + 1; }, { passive: true });
