@@ -10,6 +10,21 @@
     inp.addEventListener("input", move); move();
   });
 
+  /* примеры интерьеров: стрелки, счётчик, круг без конца (после последнего снова первый) */
+  var reel = document.querySelector(".reel"), num = document.querySelector(".count b"), N = reel.children.length;
+  Array.prototype.slice.call(reel.children).forEach(function (f) { var c = f.cloneNode(true); c.setAttribute("aria-hidden", "true"); reel.appendChild(c); });
+  function step() { return reel.children[1].offsetLeft - reel.children[0].offsetLeft; }
+  function at() { return Math.round(reel.scrollLeft / step()); }
+  reel.addEventListener("scroll", function () { num.textContent = at() % N + 1; }, { passive: true });
+  all("[data-go]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var d = +b.dataset.go, k = at();
+      if (d > 0 && k >= N) { k -= N; reel.scrollTo({ left: k * step(), behavior: "instant" }); }
+      if (d < 0 && k < 1) { k += N; reel.scrollTo({ left: k * step(), behavior: "instant" }); }
+      reel.scrollTo({ left: (k + d) * step() });
+    });
+  });
+
   /* вкладки пакетов */
   var tabs = all("[role=tab]");
   function pick(t, focus) {

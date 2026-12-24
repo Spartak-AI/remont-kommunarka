@@ -12,9 +12,11 @@
 <link rel="preload" as="image" href="img/hero.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1c1d'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='%23f6d778'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="blocks.css?v=2">
+<link rel="stylesheet" href="blocks.css?v=5">
 </head>
 <body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3.5 2"/></symbol><symbol id="i-pay" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9.5C7.500 20 4 17 4 12V6zM8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="i-photo" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15.500 9h.01"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12zM12 9a3 3 0 100 6 3 3 0 000-6z"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M8 11a4 4 0 100 8 4 4 0 000-8zM11 12.500L20 4M17 7l2.500 2.500M14 10l2 2"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 16L16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2"/></symbol></defs></svg>
 
 <header class="top">
   <div class="wrap top__in">
@@ -64,192 +66,211 @@
   </section>
 
   <section class="calc" id="raschet">
+    <div class="room room--q" style="--img:url(img/bg-gostinaya.jpg)"></div>
+    <img class="leaf leaf--calc2" src="img/d-palma.webp" alt="" aria-hidden="true" loading="lazy">
     <img class="leaf leaf--calc" src="img/d-monstera.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="wrap">
-      <h2>Узнайте стоимость ремонта <span>за&nbsp;1&nbsp;минуту</span></h2>
+      <h2 class="mid">Узнайте стоимость ремонта <span>за&nbsp;1&nbsp;минуту</span></h2>
       <p class="calc__sub">Ответьте на&nbsp;5 вопросов: пришлём расчёт и&nbsp;закрепим подарок</p>
       <div id="quizHome"><div class="quiz" id="quiz"></div></div>
     </div>
   </section>
-  <section class="sec light" id="do-posle">
-    <div class="wrap">
-      <h2>От голых стен <span>до&nbsp;готового ремонта</span></h2>
-      <p class="lead-in">Потяните ползунок и&nbsp;сравните: это одна и&nbsp;та&nbsp;же комната</p>
+
+  <section class="sec" id="do-posle">
+    <img class="leaf leaf--ba" src="img/d-palma.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap change">
+      <div class="change__t">
+        <p class="kick">Одна и&nbsp;та&nbsp;же комната</p>
+        <h2>От голых стен <span>до&nbsp;готового ремонта</span></h2>
+        <p class="txt">Потяните ползунок. Слева голый бетон, как от&nbsp;застройщика, справа квартира, в&nbsp;которую можно заезжать</p>
+        <img class="change__o" src="img/c-obrazcy.webp" alt="" loading="lazy">
+      </div>
       <div class="ba">
-        <img src="img/after.jpg" alt="Комната после ремонта" loading="lazy">
+        <img src="img/after.jpg" alt="Комната после ремонта, пример" loading="lazy">
         <img class="ba__before" src="img/before.jpg" alt="Та же комната до ремонта: голый бетон" loading="lazy">
-        <span class="tag">До</span><span class="tag">После</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Сравнить комнату до и после ремонта"><i></i>
-      </div>
-      <p class="note">Пример на&nbsp;визуализации</p>
-    </div>
-  </section>
-
-  <section class="sec mist" id="raboty">
-    <div class="wrap">
-      <h2>Так может выглядеть <span>ваша квартира</span></h2>
-      <div class="works">
-        <figure class="work"><img src="img/w-gostinaya.jpg" alt="Гостиная с кухней после ремонта" loading="lazy"><span class="tag">Пример</span><figcaption>Гостиная с&nbsp;кухней</figcaption></figure>
-        <figure class="work"><img src="img/w-vannaya.jpg" alt="Ванная с душевой после ремонта" loading="lazy"><span class="tag">Пример</span><figcaption>Ванная с&nbsp;душевой</figcaption></figure>
-        <figure class="work"><img src="img/w-kuhnya.jpg" alt="Кухня после ремонта" loading="lazy"><span class="tag">Пример</span><figcaption>Кухня</figcaption></figure>
-        <figure class="work"><img src="img/w-spalnya.jpg" alt="Спальня после ремонта" loading="lazy"><span class="tag">Пример</span><figcaption>Спальня со&nbsp;встроенным шкафом</figcaption></figure>
-        <div class="want"><p>Хотите похожий ремонт? Посчитаем под вашу площадь</p><button class="btn" type="button" data-quiz>Рассчитать стоимость</button></div>
+        <span class="tag">До</span><span class="tag">После, пример</span>
+        <input type="range" min="0" max="100" value="42" aria-label="Сравнить комнату до и после ремонта"><i></i>
       </div>
     </div>
   </section>
 
-  <section class="sec light" id="ceny">
-    <div class="wrap">
-      <h2>Стоимость зависит <span>от&nbsp;вида ремонта</span></h2>
-      <p class="lead-in">Точную сумму назовём после замера и&nbsp;запишем в&nbsp;договор</p>
+  <section class="sec" id="raboty">
+    <div class="room room--l room--dim" style="--img:url(img/bg-kuhnya.jpg)"></div>
+    <div class="wrap show">
+      <div class="show__t">
+        <p class="kick">Примеры интерьеров для новостроек</p>
+        <h2>Так может выглядеть <span>ваша квартира</span></h2>
+        <button class="btn" type="button" data-quiz>Хочу такой ремонт</button>
+        <div class="count"><button type="button" aria-label="Предыдущее фото" data-go="-1"><svg><use href="#i-l"/></svg></button><p><b>1</b>/<span>5</span></p><button type="button" aria-label="Следующее фото" data-go="1"><svg><use href="#i-r"/></svg></button></div>
+      </div>
+      <div class="reel" tabindex="0" role="group" aria-label="Примеры интерьеров">
+        <figure><img src="img/w-gostinaya.jpg" alt="Гостиная с кухней" loading="lazy" style="object-position:72% 50%"><figcaption>Гостиная с&nbsp;кухней</figcaption></figure>
+        <figure><img src="img/w-vannaya.jpg" alt="Ванная с душевой" loading="lazy" style="object-position:46% 50%"><figcaption>Ванная с&nbsp;душевой</figcaption></figure>
+        <figure><img src="img/w-prihozhaya.jpg" alt="Прихожая со шкафом и зеркалом" loading="lazy" style="object-position:48% 50%"><figcaption>Прихожая с&nbsp;зеркалом</figcaption></figure>
+        <figure><img src="img/w-kuhnya.jpg" alt="Кухня" loading="lazy" style="object-position:40% 50%"><figcaption>Кухня с&nbsp;тёмным камнем</figcaption></figure>
+        <figure><img src="img/w-spalnya.jpg" alt="Спальня со встроенным шкафом" loading="lazy" style="object-position:30% 50%"><figcaption>Спальня со&nbsp;шкафом</figcaption></figure>
+      </div>
     </div>
-    <div class="wrap packs">
-      <div class="tabs" role="tablist" aria-label="Вид ремонта">
-        <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">Косметический</button>
-        <button role="tab" id="t2" aria-controls="p2" aria-selected="true" type="button">Капитальный</button>
-        <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" type="button">Дизайнерский</button>
+  </section>
+
+  <section class="sec" id="ceny">
+    <div class="wrap">
+      <h2 class="mid">Стоимость зависит <span>от&nbsp;вида ремонта</span></h2>
+      <p class="kick mid">точную сумму назовём после замера и&nbsp;запишем в&nbsp;договор</p>
+      <div class="pick"><p>Выберите вид ремонта:</p>
+        <div class="tabs" role="tablist" aria-label="Вид ремонта">
+          <button role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1" type="button">Косметический</button>
+          <button role="tab" id="t2" aria-controls="p2" aria-selected="true" type="button">Капитальный</button>
+          <button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1" type="button">Дизайнерский</button>
+        </div>
       </div>
       <div class="pack" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
-        <div class="pack__t">
-          <h3>Косметический</h3><p>Обновить квартиру без переделки коммуникаций</p>
-          <ul class="ticks"><li>Подготовка стен, обои или покраска</li><li>Напольное покрытие и&nbsp;плинтус</li><li>Натяжной потолок</li><li>Замена розеток и&nbsp;светильников</li><li>Уборка и&nbsp;вывоз мусора</li></ul>
-          <p class="price"><span data-fill="price1">от 15 000 ₽</span> <small>за&nbsp;м²</small></p>
-          <button class="btn" type="button" data-quiz>Рассчитать мою квартиру</button>
+        <div class="room room--p" style="--img:url(img/bg-okno.jpg)"></div>
+        <div class="pack__c">
+          <div class="pack__l"><h3>Косметический ремонт</h3><p>Обновить квартиру без переделки коммуникаций</p><h4>Стены и потолок</h4><ul class="ticks"><li>Подготовка стен</li><li>Обои или покраска</li><li>Натяжной потолок</li></ul><h4>Пол и&nbsp;мелочи</h4><ul class="ticks"><li>Напольное покрытие и&nbsp;плинтус</li><li>Розетки и&nbsp;светильники</li><li>Уборка и&nbsp;вывоз мусора</li></ul></div>
+          <div class="pack__r"><h3>Стоимость работ</h3><p class="price"><span data-fill="price1">от 15 000 ₽</span><small>/м²</small></p><button class="btn" type="button" data-quiz>Рассчитать мою квартиру</button><img src="img/p-kosmetika.jpg" alt="Косметический ремонт, пример" loading="lazy"></div>
         </div>
-        <img src="img/p-kosmetika.jpg" alt="Комната после косметического ремонта" loading="lazy">
       </div>
       <div class="pack" role="tabpanel" id="p2" aria-labelledby="t2">
-        <div class="pack__t">
-          <h3>Капитальный</h3><p>Для новостройки без отделки или вторички с&nbsp;заменой всего</p>
-          <ul class="ticks"><li>Перегородки, стяжка, штукатурка</li><li>Новая электрика и&nbsp;сантехника</li><li>Плитка в&nbsp;ванной и&nbsp;на&nbsp;кухне</li><li>Стены, полы, потолки, двери</li><li>Уборка и&nbsp;вывоз мусора</li></ul>
-          <p class="price"><span data-fill="price2">от 20 000 ₽</span> <small>за&nbsp;м²</small></p>
-          <button class="btn" type="button" data-quiz>Рассчитать мою квартиру</button>
+        <div class="room room--p" style="--img:url(img/bg-zal.jpg)"></div>
+        <div class="pack__c">
+          <div class="pack__l"><h3>Капитальный ремонт</h3><p>Для новостройки без отделки или вторички с&nbsp;заменой всего</p><h4>Черновые работы</h4><ul class="ticks"><li>Перегородки, стяжка, штукатурка</li><li>Новая электрика</li><li>Новая сантехника</li></ul><h4>Чистовые работы</h4><ul class="ticks"><li>Плитка в&nbsp;ванной и&nbsp;на&nbsp;кухне</li><li>Стены, полы, потолки, двери</li><li>Уборка и&nbsp;вывоз мусора</li></ul></div>
+          <div class="pack__r"><h3>Стоимость работ</h3><p class="price"><span data-fill="price2">от 20 000 ₽</span><small>/м²</small></p><button class="btn" type="button" data-quiz>Рассчитать мою квартиру</button><img src="img/p-kapitalnyy.jpg" alt="Капитальный ремонт, пример" loading="lazy"></div>
         </div>
-        <img src="img/p-kapitalnyy.jpg" alt="Комната после капитального ремонта" loading="lazy">
       </div>
       <div class="pack" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-        <div class="pack__t">
-          <h3>Дизайнерский</h3><p>По&nbsp;вашему проекту или сделаем новый под вас</p>
-          <ul class="ticks"><li>Дизайн-проект с&nbsp;чертежами</li><li>Все работы капитального ремонта</li><li>Скрытый свет и&nbsp;сложные потолки</li><li>Камень, дерево, декоративная отделка</li><li>Подбор материалов и&nbsp;мебели</li></ul>
-          <p class="price"><span data-fill="price3">от 27 000 ₽</span> <small>за&nbsp;м²</small></p>
-          <button class="btn" type="button" data-quiz>Рассчитать мою квартиру</button>
+        <div class="room room--p" style="--img:url(img/bg-kamin.jpg)"></div>
+        <div class="pack__c">
+          <div class="pack__l"><h3>Дизайнерский ремонт</h3><p>По&nbsp;вашему проекту или сделаем новый под вас</p><h4>Проект</h4><ul class="ticks"><li>Дизайн-проект с&nbsp;чертежами</li><li>Подбор материалов и&nbsp;мебели</li></ul><h4>Работы</h4><ul class="ticks"><li>Всё из&nbsp;капитального ремонта</li><li>Скрытый свет и&nbsp;сложные потолки</li><li>Камень, дерево, декоративная отделка</li></ul></div>
+          <div class="pack__r"><h3>Стоимость работ</h3><p class="price"><span data-fill="price3">от 27 000 ₽</span><small>/м²</small></p><button class="btn" type="button" data-quiz>Рассчитать мою квартиру</button><img src="img/p-dizayn.jpg" alt="Дизайнерский ремонт, пример" loading="lazy"></div>
         </div>
-        <img src="img/p-dizayn.jpg" alt="Гостиная после ремонта по дизайн-проекту" loading="lazy">
       </div>
     </div>
   </section>
 
-  <section class="sec mist" id="smeta">
+  <section class="sec" id="podborka">
+    <div class="room room--l" style="--img:url(img/bg-gostinaya.jpg)"></div>
+    <div class="wrap mag">
+      <div class="mag__o"><img class="leaf leaf--mag" src="img/d-monstera.webp" alt="" aria-hidden="true" loading="lazy"><img class="mag__b" src="img/c-zhurnal.webp" alt="Раскрытый журнал с интерьерами" loading="lazy"></div>
+      <div class="mag__t">
+        <h2 class="mid">Заберите <span>10 идей ремонта</span> на&nbsp;2027&nbsp;год</h2>
+        <p class="kick mid">подборка интерьеров для квартир <em>в&nbsp;новостройках</em></p>
+        <div class="card card--wide"><h3>Куда прислать подборку?</h3><div data-form="Подборка" data-button="Получить подборку"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="smeta">
+    <div class="room room--r" style="--img:url(img/bg-zal.jpg)"></div>
     <div class="wrap est">
+      <div class="card card--tall"><h3>Проверим вашу смету</h3><p class="card__s">Пришлите файл или просто сфотографируйте на&nbsp;телефон</p><div data-form="Проверка сметы" data-button="Отправить смету" data-file></div></div>
       <div class="est__t">
-        <img src="img/o-smeta.jpg" alt="" loading="lazy">
-        <div>
-          <h2>Уже есть смета? <span>Пришлите её нам</span></h2>
-          <p class="big">Проверим, что в&nbsp;ней забыли учесть, и&nbsp;посчитаем те&nbsp;же работы у&nbsp;нас. В&nbsp;<b data-fill="percent">90%</b> случаев наши условия выгоднее</p>
-        </div>
+        <p class="kick">Это бесплатно</p>
+        <h2>Уже есть смета? <span>Пришлите её&nbsp;нам</span></h2>
+        <p class="txt">Найдём, что в&nbsp;ней забыли учесть, и&nbsp;посчитаем те&nbsp;же работы у&nbsp;нас</p>
+        <div class="est__n"><p><b data-fill="percent">90%</b>случаев наши условия выгоднее</p><img src="img/c-smeta.webp" alt="" loading="lazy"></div>
       </div>
-      <div class="card"><h3>Проверим бесплатно</h3><div data-form="Проверка сметы" data-button="Отправить смету" data-file></div></div>
     </div>
   </section>
 
-  <section class="sec light" id="dogovor">
+  <section class="sec" id="dogovor">
+    <img class="leaf leaf--deal" src="img/d-palma.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="wrap deal">
-      <img src="img/o-stopka.jpg" alt="Договор на ремонт квартиры" loading="lazy">
-      <div>
-        <h2>Всё, что обещаем, <span>пишем в&nbsp;договоре</span></h2>
-        <dl>
-          <div><dt>Цена</dt><dd>Смету утверждаем до&nbsp;начала работ. По&nbsp;ходу ремонта она не&nbsp;растёт</dd></div>
-          <div><dt>Срок</dt><dd>График с&nbsp;датами по&nbsp;каждому этапу</dd></div>
-          <div><dt>Оплата</dt><dd>По&nbsp;частям: платите за&nbsp;этап после того, как приняли его</dd></div>
-          <div><dt>Гарантия <span data-fill="warranty">3 года</span></dt><dd>Если что-то проявится, приедем и&nbsp;исправим за&nbsp;свой счёт</dd></div>
-        </dl>
-      </div>
+      <p class="kick">Вместе со&nbsp;сметой вы&nbsp;получите договор</p>
+      <h2>Всё, что обещаем, <span>пишем в&nbsp;договоре</span></h2>
+      <ul class="terms">
+        <li><svg><use href="#i-doc"/></svg><h3>Цена не&nbsp;растёт</h3><p>Смету утверждаем до&nbsp;начала работ, и&nbsp;она не&nbsp;меняется</p></li>
+        <li><svg><use href="#i-clock"/></svg><h3>Срок по&nbsp;графику</h3><p>В&nbsp;договоре стоят даты по&nbsp;каждому этапу</p></li>
+        <li><svg><use href="#i-pay"/></svg><h3>Оплата по&nbsp;этапам</h3><p>Платите за&nbsp;этап после того, как приняли его</p></li>
+        <li><svg><use href="#i-shield"/></svg><h3>Гарантия <span data-fill="warranty">3 года</span></h3><p>Если что-то проявится, исправим за&nbsp;свой счёт</p></li>
+      </ul>
+      <img class="deal__o" src="img/c-stopka.webp" alt="Договор на ремонт квартиры" loading="lazy">
     </div>
   </section>
 
-  <section class="sec mist" id="otchet">
-    <img class="leaf leaf--report" src="img/d-monstera.webp" alt="" aria-hidden="true" loading="lazy">
+  <section class="sec" id="otchet">
     <div class="wrap report">
       <div>
-        <h2>Следите за&nbsp;ремонтом <span>с&nbsp;телефона</span></h2>
-        <p class="lead-in">Не&nbsp;нужно ездить на&nbsp;объект каждую неделю: всё покажем и&nbsp;расскажем в&nbsp;мессенджере</p>
-        <ul class="ticks"><li>Фото и&nbsp;видео каждую неделю</li><li>Скрытые работы снимаем до&nbsp;того, как закрыть стены</li><li>Пишем, что сделали и&nbsp;что дальше по&nbsp;графику</li><li>Приехать и&nbsp;проверить можно в&nbsp;любой момент</li></ul>
+        <h2>Каждую неделю присылаем <span>фото и&nbsp;видео</span> с&nbsp;вашего ремонта</h2>
+        <ul class="points">
+          <li><svg><use href="#i-photo"/></svg><h3>Видно каждый шаг</h3><p>Пишем, что сделали и&nbsp;что дальше по&nbsp;графику</p></li>
+          <li><svg><use href="#i-eye"/></svg><h3>Скрытые работы тоже</h3><p>Снимаем трубы и&nbsp;провода до&nbsp;того, как закрыть стены</p></li>
+          <li><svg><use href="#i-key"/></svg><h3>Приезжайте когда удобно</h3><p>Квартиру можно проверить в&nbsp;любой момент</p></li>
+        </ul>
       </div>
-      <div class="phone" role="img" aria-label="Пример переписки с фотоотчётом о ремонте">
-        <div class="phone__in">
-          <div class="phone__h"><b>Ваш ремонт</b><span>Пример отчёта</span></div>
-          <div class="msg"><img src="img/r-elektrika.jpg" alt="" loading="lazy"><p>Электрику развели, розетки по&nbsp;проекту</p></div>
-          <div class="msg msg--me">Отлично, что дальше?</div>
-          <div class="msg"><img src="img/r-steny.jpg" alt="" loading="lazy"><p>Стены выровняли, проверили лазером</p></div>
-          <div class="msg"><img src="img/r-plitka.jpg" alt="" loading="lazy"><p>Кладём плитку в&nbsp;ванной</p></div>
+      <div class="phones">
+        <div class="phone phone--b2" aria-hidden="true"><div class="phone__in"><div class="phone__h"><b>Ваш ремонт</b></div><div class="msg"><img src="img/w-vannaya.jpg" alt="" loading="lazy"></div></div></div>
+        <div class="phone phone--b1" aria-hidden="true"><div class="phone__in"><div class="phone__h"><b>Ваш ремонт</b></div><div class="msg"><img src="img/r-plitka.jpg" alt="" loading="lazy"><p>Кладём плитку</p></div><div class="msg"><img src="img/after.jpg" alt="" loading="lazy"></div></div></div>
+        <img class="leaf leaf--report" src="img/d-monstera.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="phone" role="img" aria-label="Пример переписки с фотоотчётом о ремонте">
+          <div class="phone__in">
+            <div class="phone__h"><b>Ваш ремонт</b><span>Пример отчёта</span></div>
+            <div class="msg"><img src="img/r-elektrika.jpg" alt="" loading="lazy"><p>Электрику развели, розетки по&nbsp;проекту</p></div>
+            <div class="msg msg--me">Отлично, что дальше?</div>
+            <div class="msg"><img src="img/r-steny.jpg" alt="" loading="lazy"><p>Стены выровняли, проверили лазером</p></div>
+            <div class="msg"><img src="img/r-plitka.jpg" alt="" loading="lazy"><p>Кладём плитку в&nbsp;ванной</p></div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec light" id="podborka">
-    <div class="wrap mag">
-      <img src="img/o-zhurnal.jpg" alt="Раскрытый журнал с интерьерами" loading="lazy">
-      <div>
-        <h2>10 идей ремонта <span>на&nbsp;2027&nbsp;год</span></h2>
-        <p class="lead-in">Ещё не&nbsp;решили, какой ремонт хотите? Пришлём подборку интерьеров для квартир в&nbsp;новостройках</p>
-        <button class="btn btn--big" type="button" data-pop>Получить подборку</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec visit" id="zamer">
-    <img class="visit__bg" src="img/visit.jpg" alt="" loading="lazy">
+  <section class="sec" id="etapy">
+    <div class="room room--c" style="--img:url(img/bg-prihozhaya.jpg)"></div>
+    <img class="leaf leaf--steps" src="img/d-palma.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="wrap">
-      <div>
-        <h2>Мастер приедет <span>бесплатно</span></h2>
-        <p class="lead-in">И&nbsp;посчитает точную стоимость на&nbsp;месте</p>
-        <ul class="ticks"><li>Измерит квартиру лазером</li><li>Проверит стены, пол и&nbsp;коммуникации</li><li>Поможет выбрать вид ремонта</li><li>Назовёт стоимость и&nbsp;срок</li></ul>
-      </div>
-      <div class="card"><h3>Вызвать мастера на&nbsp;замер</h3><div data-form="Замер" data-button="Вызвать мастера"></div></div>
-    </div>
-  </section>
-
-  <section class="sec light" id="etapy">
-    <div class="wrap">
-      <h2>Как мы <span>работаем</span></h2>
+      <h2 class="mid">От заявки до&nbsp;ключей <span>5&nbsp;шагов</span></h2>
       <ol class="steps">
-        <li><img src="img/o-telefon.jpg" alt="" loading="lazy"><h3>Заявка</h3><p>Отвечаете на&nbsp;5 вопросов, мы&nbsp;считаем примерную стоимость</p></li>
-        <li><img src="img/o-lazer.jpg" alt="" loading="lazy"><h3>Замер</h3><p>Приезжаем, измеряем и&nbsp;обсуждаем детали</p></li>
-        <li><img src="img/o-dogovor.jpg" alt="" loading="lazy"><h3>Договор</h3><p>Утверждаем смету, срок и&nbsp;гарантию</p></li>
-        <li><img src="img/o-instrument.jpg" alt="" loading="lazy"><h3>Ремонт</h3><p>Делаем по&nbsp;графику и&nbsp;присылаем фотоотчёты</p></li>
-        <li><img src="img/o-klyuchi.jpg" alt="" loading="lazy"><h3>Приёмка</h3><p>Проверяете квартиру вместе с&nbsp;нами и&nbsp;заезжаете</p></li>
+        <li><i>1</i><img src="img/c-telefon.webp" alt="" loading="lazy"><h3>Заявка</h3><p>Отвечаете на&nbsp;5&nbsp;вопросов, мы&nbsp;считаем примерную стоимость</p></li>
+        <li><i>2</i><img src="img/c-lazer.webp" alt="" loading="lazy"><h3>Замер</h3><p>Приезжаем, измеряем и&nbsp;обсуждаем детали</p></li>
+        <li><i>3</i><img src="img/c-dogovor.webp" alt="" loading="lazy"><h3>Договор</h3><p>Утверждаем смету, срок и&nbsp;гарантию</p></li>
+        <li><i>4</i><img src="img/c-instrument.webp" alt="" loading="lazy"><h3>Ремонт</h3><p>Делаем по&nbsp;графику и&nbsp;присылаем фотоотчёты</p></li>
+        <li><i>5</i><img src="img/c-klyuchi.webp" alt="" loading="lazy"><h3>Приёмка</h3><p>Проверяете квартиру вместе с&nbsp;нами и&nbsp;заезжаете</p></li>
       </ol>
     </div>
   </section>
 
-  <section class="sec mist" id="voprosy">
-    <div class="wrap faq">
-      <h2>Что обычно <span>спрашивают</span></h2>
+  <section class="sec" id="zamer">
+    <div class="room room--r room--bright" style="--img:url(img/visit.jpg)"></div>
+    <div class="wrap visit">
       <div>
-        <details open><summary>Может ли цена вырасти во&nbsp;время ремонта?</summary><p>Нет, если не&nbsp;меняется объём работ. Смету утверждаем до&nbsp;начала. Захотите <span style="white-space:nowrap">что-то</span> добавить - сначала посчитаем и&nbsp;согласуем с&nbsp;вами</p></details>
-        <details><summary>Сколько длится ремонт?</summary><p>Зависит от&nbsp;площади и&nbsp;вида работ. Капитальный ремонт двухкомнатной или трёхкомнатной квартиры обычно занимает 2-3&nbsp;месяца. Точный срок пишем в&nbsp;договоре</p></details>
-        <details><summary>Как проходит оплата?</summary><p>По&nbsp;этапам. Приняли этап, подписали акт, оплатили его</p></details>
-        <details><summary>Кто покупает материалы?</summary><p>Можете выбрать сами или поручить нам: подберём, согласуем с&nbsp;вами и&nbsp;привезём</p></details>
-        <details><summary>Можно заказать дизайн-проект вместе с&nbsp;ремонтом?</summary><p>Да. Сделаем проект и&nbsp;по&nbsp;нему же&nbsp;выполним ремонт. Если проект уже есть, работаем по&nbsp;вашему</p></details>
-        <details><summary>Когда сможете начать?</summary><p>Обычно в&nbsp;течение недели после замера и&nbsp;подписания договора</p></details>
+        <p class="kick">Замер бесплатный</p>
+        <h2>Мастер приедет к&nbsp;вам <span>и&nbsp;назовёт точную стоимость</span></h2>
+        <ul class="points points--2">
+          <li><svg><use href="#i-ruler"/></svg><h3>Измерит квартиру</h3><p>Лазером, до&nbsp;миллиметра</p></li>
+          <li><svg><use href="#i-eye"/></svg><h3>Проверит основу</h3><p>Стены, пол, трубы и&nbsp;электрику</p></li>
+          <li><svg><use href="#i-photo"/></svg><h3>Поможет с&nbsp;выбором</h3><p>Подскажет вид ремонта и&nbsp;материалы</p></li>
+          <li><svg><use href="#i-doc"/></svg><h3>Посчитает на&nbsp;месте</h3><p>Стоимость и&nbsp;срок для вашей квартиры</p></li>
+        </ul>
+      </div>
+      <div class="card"><h3>Вызвать мастера</h3><div data-form="Замер" data-button="Вызвать мастера"></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="voprosy">
+    <div class="wrap faq">
+      <div><h2>Что обычно <span>спрашивают</span></h2><img class="faq__o" src="img/c-proekt.webp" alt="" loading="lazy"></div>
+      <div>
+<details open><summary>Может ли цена вырасти во&nbsp;время ремонта?</summary><p>Нет, если не&nbsp;меняется объём работ. Смету утверждаем до&nbsp;начала. Захотите <span style="white-space:nowrap">что-то</span> добавить - сначала посчитаем и&nbsp;согласуем с&nbsp;вами</p></details>
+<details><summary>Сколько длится ремонт?</summary><p>Зависит от&nbsp;площади и&nbsp;вида работ. Капитальный ремонт двухкомнатной или трёхкомнатной квартиры обычно занимает 2-3&nbsp;месяца. Точный срок пишем в&nbsp;договоре</p></details>
+<details><summary>Как проходит оплата?</summary><p>По&nbsp;этапам. Приняли этап, подписали акт, оплатили его</p></details>
+<details><summary>Кто покупает материалы?</summary><p>Можете выбрать сами или поручить нам: подберём, согласуем с&nbsp;вами и&nbsp;привезём</p></details>
+<details><summary>Можно заказать дизайн-проект вместе с&nbsp;ремонтом?</summary><p>Да. Сделаем проект и&nbsp;по&nbsp;нему же&nbsp;выполним ремонт. Если проект уже есть, работаем по&nbsp;вашему</p></details>
+<details><summary>Когда сможете начать?</summary><p>Обычно в&nbsp;течение недели после замера и&nbsp;подписания договора</p></details>
       </div>
     </div>
   </section>
 
   <section class="sec end" id="kontakty">
-    <img class="leaf leaf--end" src="img/d-palma.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="room room--c" style="--img:url(img/bg-gostinaya.jpg)"></div>
+    <img class="leaf leaf--end" src="img/d-monstera.webp" alt="" aria-hidden="true" loading="lazy">
+    <img class="leaf leaf--end2" src="img/d-palma.webp" alt="" aria-hidden="true" loading="lazy">
     <div class="wrap">
-      <div>
-        <h2>Узнайте, сколько стоит <span>ваш ремонт</span></h2>
-        <p class="lead-in">5 вопросов, и&nbsp;подарок закреплён за&nbsp;вами</p>
-        <button class="btn btn--big" type="button" data-quiz>Рассчитать стоимость</button>
-      </div>
-      <dl>
-        <div><dt>Телефон</dt><dd><a data-phone href="#">+7 (000) 000-00-00</a></dd></div>
-        <div><dt>Работаем</dt><dd data-fill="hours">Каждый день, 9:00-20:00</dd></div>
-        <div><dt>Адрес</dt><dd data-fill="address">Москва, Коммунарка</dd></div>
-      </dl>
+      <h2 class="mid">Узнайте, сколько стоит <span>ваш ремонт</span></h2>
+      <p class="kick mid">5&nbsp;вопросов, и&nbsp;подарок закреплён за&nbsp;вами</p>
+      <button class="btn btn--big" type="button" data-quiz>Рассчитать стоимость</button>
+      <a class="end__p" data-phone href="#">+7 (000) 000-00-00</a>
+      <p class="end__s"><span data-fill="hours">Каждый день, 9:00-20:00</span><span data-fill="address">Москва, Коммунарка</span></p>
     </div>
   </section>
 </main>
@@ -273,7 +294,7 @@
 <dialog class="pop" id="pop" aria-labelledby="popH">
   <button class="modal__x" type="button" aria-label="Закрыть">&times;</button>
   <div class="pop__in">
-    <img src="img/o-zhurnal.jpg" alt="" loading="lazy">
+    <img src="img/c-zhurnal.webp" alt="" loading="lazy">
     <div>
       <h2 id="popH">Заберите 10&nbsp;идей ремонта</h2>
       <p>Подборка интерьеров на&nbsp;2027&nbsp;год для квартир в&nbsp;новостройках</p>
@@ -284,6 +305,6 @@
 
 <script src="config.js?v=2"></script>
 <script src="app.js?v=3"></script>
-<script src="blocks.js?v=1"></script>
+<script src="blocks.js?v=3"></script>
 </body>
 </html>
