@@ -1,6 +1,6 @@
 :root {
   --ink: #1f2021;
-  --night: #1b1c1d;
+  --night: #232425;
   --paper: #ffffff;
   --mist: #f1f1ef;
   --mute: #63666a;
@@ -52,8 +52,8 @@ h3:focus { outline: none; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(180deg, rgb(27 28 29 / .6) 0, transparent 20%, transparent 78%, var(--night) 100%),
-    linear-gradient(90deg, rgb(27 28 29 / .8) 0, rgb(27 28 29 / .46) 40%, transparent 66%);
+    linear-gradient(180deg, rgb(35 36 37 / .6) 0, transparent 20%, transparent 78%, var(--night) 100%),
+    linear-gradient(90deg, rgb(35 36 37 / .8) 0, rgb(35 36 37 / .46) 40%, transparent 66%);
 }
 .hero__in { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 56px; align-items: center; padding-block: 120px 90px; }
 h1 { font: 700 clamp(44px, 5vw, 74px)/1.04 var(--serif); letter-spacing: -.012em; max-width: 11.5em; text-wrap: balance; }
@@ -152,7 +152,7 @@ h2 span { color: var(--gold); }
 .modal .gift__h, .modal .quiz--solo .bar { padding-right: 52px; }
 .gift--one img { height: 170px; }
 
-.foot { padding: 30px 0; background: #151617; font-size: 15px; color: #c4c5c3; }
+.foot { padding: 30px 0; background: #1b1c1d; font-size: 15px; color: #c4c5c3; }
 .foot__in { display: flex; flex-wrap: wrap; gap: 12px 36px; }
 .foot__in a:last-child { margin-left: auto; }
 .stick { display: none; }
@@ -177,7 +177,7 @@ h2 span { color: var(--gold); }
   .top__phone { font-size: 19px; }
   .hero { min-height: 0; }
   .hero__bg { height: 640px; object-position: 62% 50%; }
-  .hero::before { background: linear-gradient(180deg, rgb(27 28 29 / .66) 0, rgb(27 28 29 / .42) 300px, var(--night) 640px); }
+  .hero::before { background: linear-gradient(180deg, rgb(35 36 37 / .66) 0, rgb(35 36 37 / .42) 300px, var(--night) 640px); }
   .hero__in { padding-block: 104px 44px; gap: 34px; }
   h1 { font-size: clamp(38px, 11vw, 46px); }
   .hero__lead { margin-top: 18px; font-size: 21px; }
@@ -224,7 +224,7 @@ h2 span { color: var(--gold); }
   .foot { padding-bottom: 100px; }
   .foot__in { flex-direction: column; }
   .foot__in a:last-child { margin: 0; }
-  .stick { position: fixed; z-index: 10; inset: auto 0 0; display: block; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgb(27 28 29 / .94); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility .2s; }
+  .stick { position: fixed; z-index: 10; inset: auto 0 0; display: block; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgb(35 36 37 / .94); transform: translateY(110%); visibility: hidden; transition: transform .2s, visibility .2s; }
   .stick.is-on { transform: none; visibility: visible; }
   .stick .btn { width: 100%; font-size: 18px; }
 }
