@@ -43,14 +43,16 @@
     });
   });
 
-  /* короткие формы: <div data-form="Название" data-button="Текст" data-file> */
+  /* короткие формы: <div data-form="Название" data-button="Текст" data-to="Вопрос про мессенджер"> */
   var n = 0, leadDone = false;
   all("[data-form]").forEach(function (box) {
-    var id = "f" + (++n), file = box.hasAttribute("data-file"), label = box.dataset.button;
+    var id = "f" + (++n), to = box.dataset.to, label = box.dataset.button;
     var f = document.createElement("form");
     f.className = "lead"; f.noValidate = true;
     f.innerHTML =
-      (file ? '<label class="file"><input type="file" name="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" aria-label="Файл или фото сметы"><span>Выбрать файл или фото</span></label>' : "") +
+      (to ? '<fieldset class="to"><legend>' + to + "</legend>" + ["MAX", "WhatsApp", "Telegram"].map(function (x, k) {
+        return '<label><input type="radio" name="to" value="' + x + '"' + (k ? "" : " checked") + "><span>" + x + "</span></label>";
+      }).join("") + "</fieldset>" : "") +
       '<label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-describedby="' + id + '"></label>' +
       '<p class="lead__err" id="' + id + '" role="alert"></p>' +
       '<label class="lead__ok"><input type="checkbox" name="ok"><span>Согласен на <a href="politika.html" target="_blank">обработку персональных данных</a></span></label>' +
@@ -58,23 +60,19 @@
     var btn = f.querySelector("button"), err = f.querySelector(".lead__err"), el = f.elements;
     btn.textContent = label;
     UI.mask(el.phone);
-    if (file) el.file.addEventListener("change", function () {
-      f.querySelector(".file span").textContent = el.file.files[0] ? el.file.files[0].name : "Выбрать файл или фото";
-    });
     function done(title, text) {
       f.innerHTML = '<div class="sent" role="status"><h3></h3><p></p></div>';
       f.querySelector("h3").textContent = title; f.querySelector("p").textContent = text;
     }
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (file && !el.file.files[0]) { err.textContent = "Прикрепите смету: файл или фото"; el.file.focus(); return; }
       if (el.phone.value.replace(/\D/g, "").length !== 11) { err.textContent = "Введите номер полностью, 11 цифр"; el.phone.focus(); return; }
       if (!el.ok.checked) { err.textContent = "Поставьте галочку согласия, без неё мы не можем взять номер"; el.ok.focus(); return; }
       err.textContent = "";
       if (!S.leadUrl) { leadDone = true; done("Форма работает, заявка пока не отправлена", "Это тестовый режим: приём заявок ещё не подключён"); return; }
       var data = new FormData();
       data.append("form", box.dataset.form); data.append("phone", el.phone.value);
-      if (file) data.append("file", el.file.files[0]);
+      if (to) data.append("messenger", el.to.value);
       btn.disabled = true; btn.textContent = "Отправляем";
       fetch(S.leadUrl, { method: "POST", body: data })
         .then(function (r) { if (!r.ok) throw new Error(r.status); leadDone = true; done("Заявка принята", "Скоро перезвоним"); })
