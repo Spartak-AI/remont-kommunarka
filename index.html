@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ремонт квартир в Коммунарке под ключ</title>
+<meta name="description" content="Ремонт квартиры в Коммунарке под ключ. Цену и срок фиксируем в договоре. Ответьте на 5 вопросов и узнайте стоимость.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1c1d'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='%23f6d778'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#top" data-fill="company">Название</a>
+    <p class="top__about">Ремонт квартир под ключ<br>в Коммунарке и Новой Москве</p>
+    <a class="top__phone" data-phone href="#">+7 (000) 000-00-00</a>
+    <button class="btn btn--small" type="button" data-quiz>Рассчитать стоимость</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="hero__bg" src="img/hero.jpg" alt="Готовая квартира после ремонта: гостиная с кухней" fetchpriority="high">
+    <img class="leaf leaf--hero" src="img/d-palma.webp" alt="" aria-hidden="true">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <h1>Ремонт квартиры в&nbsp;Коммунарке <em>под&nbsp;ключ</em></h1>
+        <p class="hero__lead">За <b data-fill="months">3 месяца</b> с&nbsp;гарантией <b data-fill="warranty">3 года</b></p>
+        <p class="hero__sub">Все этапы фиксируем в&nbsp;договоре и&nbsp;графике ремонта</p>
+        <div class="hero__cta">
+          <button class="btn btn--big" type="button" data-quiz>
+            Рассчитать стоимость
+            <small>5 вопросов, 1 минута</small>
+          </button>
+          <div class="hero__gift">
+            <img src="img/d-podarok.webp" alt="">
+            <p>и&nbsp;выбрать <br><i>подарок</i></p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="sheet">
+        <li>
+          <img src="img/o-obrazcy.jpg" alt="">
+          <p><b>Сделали <span data-fill="flats">120 квартир</span></b> от&nbsp;черновых работ до&nbsp;чистовой отделки</p>
+        </li>
+        <li>
+          <img src="img/o-lazer.jpg" alt="">
+          <p><b>По ГОСТ и&nbsp;СНиП</b> проверяем качество на&nbsp;каждом этапе</p>
+        </li>
+        <li>
+          <img src="img/o-dogovor.jpg" alt="">
+          <p><b>Цена в&nbsp;договоре</b> смету утверждаем до&nbsp;начала работ</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="calc" id="raschet">
+    <img class="leaf leaf--calc" src="img/d-monstera.webp" alt="" aria-hidden="true" loading="lazy">
+    <div class="wrap">
+      <h2>Узнайте стоимость ремонта <span>за&nbsp;1&nbsp;минуту</span></h2>
+      <p class="calc__sub">Ответьте на&nbsp;5 вопросов: пришлём расчёт и&nbsp;закрепим подарок</p>
+      <div id="quizHome"><div class="quiz" id="quiz"></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span data-fill="company">Название</span>
+    <a data-phone href="#">+7 (000) 000-00-00</a>
+    <a href="politika.html">Политика обработки персональных данных</a>
+  </div>
+</footer>
+
+<div class="stick"><button class="btn" type="button" data-quiz>Рассчитать стоимость</button></div>
+
+<dialog class="modal" id="modal" aria-label="Расчёт стоимости ремонта">
+  <button class="modal__x" type="button" aria-label="Закрыть">&times;</button>
+  <div id="quizModal"></div>
+</dialog>
+
+<script src="config.js?v=1"></script>
+<script src="app.js?v=2"></script>
+</body>
+</html>
