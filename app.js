@@ -209,4 +209,5 @@
   io.observe($(".hero__cta")); io.observe(home);
 
   render(false);
+  window.SITE_UI = { mask: mask, sent: function () { return !!sent; } };
 })();

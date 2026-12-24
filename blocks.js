@@ -1,0 +1,101 @@
+(function () {
+  "use strict";
+  var S = window.SITE, UI = window.SITE_UI;
+  var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  /* до и после */
+  all(".ba").forEach(function (box) {
+    var inp = box.querySelector("input");
+    function move() { box.style.setProperty("--x", "calc(30px + (100% - 60px) * " + inp.value / 100 + ")"); }
+    inp.addEventListener("input", move); move();
+  });
+
+  /* вкладки пакетов */
+  var tabs = all("[role=tab]");
+  function pick(t, focus) {
+    tabs.forEach(function (x) {
+      var on = x === t;
+      x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { pick(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+    });
+  });
+
+  /* короткие формы: <div data-form="Название" data-button="Текст" data-file> */
+  var n = 0, leadDone = false;
+  all("[data-form]").forEach(function (box) {
+    var id = "f" + (++n), file = box.hasAttribute("data-file"), label = box.dataset.button;
+    var f = document.createElement("form");
+    f.className = "lead"; f.noValidate = true;
+    f.innerHTML =
+      (file ? '<label class="file"><input type="file" name="file" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx" aria-label="Файл или фото сметы"><span>Выбрать файл или фото</span></label>' : "") +
+      '<label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-describedby="' + id + '"></label>' +
+      '<p class="lead__err" id="' + id + '" role="alert"></p>' +
+      '<label class="lead__ok"><input type="checkbox" name="ok"><span>Согласен на <a href="politika.html" target="_blank">обработку персональных данных</a></span></label>' +
+      '<button class="btn" type="submit"></button>';
+    var btn = f.querySelector("button"), err = f.querySelector(".lead__err"), el = f.elements;
+    btn.textContent = label;
+    UI.mask(el.phone);
+    if (file) el.file.addEventListener("change", function () {
+      f.querySelector(".file span").textContent = el.file.files[0] ? el.file.files[0].name : "Выбрать файл или фото";
+    });
+    function done(title, text) {
+      f.innerHTML = '<div class="sent" role="status"><h3></h3><p></p></div>';
+      f.querySelector("h3").textContent = title; f.querySelector("p").textContent = text;
+    }
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (file && !el.file.files[0]) { err.textContent = "Прикрепите смету: файл или фото"; el.file.focus(); return; }
+      if (el.phone.value.replace(/\D/g, "").length !== 11) { err.textContent = "Введите номер полностью, 11 цифр"; el.phone.focus(); return; }
+      if (!el.ok.checked) { err.textContent = "Поставьте галочку согласия, без неё мы не можем взять номер"; el.ok.focus(); return; }
+      err.textContent = "";
+      if (!S.leadUrl) { leadDone = true; done("Форма работает, заявка пока не отправлена", "Это тестовый режим: приём заявок ещё не подключён"); return; }
+      var data = new FormData();
+      data.append("form", box.dataset.form); data.append("phone", el.phone.value);
+      if (file) data.append("file", el.file.files[0]);
+      btn.disabled = true; btn.textContent = "Отправляем";
+      fetch(S.leadUrl, { method: "POST", body: data })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); leadDone = true; done("Заявка принята", "Скоро перезвоним"); })
+        .catch(function () { btn.disabled = false; btn.textContent = label; err.textContent = "Заявка не отправилась. Попробуйте ещё раз или позвоните: " + S.phone; });
+    });
+    box.appendChild(f);
+  });
+
+  /* окно с подборкой: по кнопке и один раз при уходе */
+  var pop = document.getElementById("pop"), KEY = "podborka", shown = false;
+  try { shown = !!sessionStorage.getItem(KEY); } catch (e) {}
+  function mark() { shown = true; try { sessionStorage.setItem(KEY, "1"); } catch (e) {} }
+  function openPop() { if (!document.querySelector("dialog[open]")) { mark(); pop.showModal(); } }
+  function leave() {
+    var a = document.activeElement;
+    if (shown || leadDone || UI.sent() || (a && a.matches("input:not([type=range])"))) return;
+    openPop();
+  }
+  all("[data-pop]").forEach(function (b) { b.addEventListener("click", openPop); });
+  pop.querySelector(".modal__x").addEventListener("click", function () { pop.close(); });
+  pop.addEventListener("click", function (e) { if (e.target === pop) pop.close(); });
+
+  var born = Date.now();
+  if (window.matchMedia("(hover: hover)").matches) {
+    /* компьютер: курсор ушёл вверх, к вкладкам */
+    document.documentElement.addEventListener("mouseleave", function (e) {
+      if (e.clientY <= 0 && Date.now() - born > 8000) leave();
+    });
+  } else {
+    /* телефон: пробыл минуту, дочитал ниже середины и долго листает обратно вверх */
+    var y = window.scrollY, deep = false, up = 0;
+    window.addEventListener("scroll", function () {
+      var now = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      if (now > max * .55) deep = true;
+      up = now < y ? up + y - now : 0; y = now;
+      if (deep && up > 900 && Date.now() - born > 60000) leave();
+    }, { passive: true });
+  }
+})();
